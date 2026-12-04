@@ -1,7 +1,6 @@
 
 let einkaeufe = JSON.parse(localStorage.getItem("einkaeufe")) || [];
 
-// HTML Elemente auswählen
 let form = document.getElementById("einkaufsForm");
 let artikel = document.getElementById("artikel");
 let menge = document.getElementById("menge");
@@ -16,13 +15,11 @@ let submitBtn = document.getElementById("submitBtn");
 let cancelBtn = document.getElementById("cancelBtn");
 
 
-// Einkaufsliste speichern
 function speichern() {
     localStorage.setItem("einkaeufe", JSON.stringify(einkaeufe));
 }
 
 
-// Einkaufsliste anzeigen
 function anzeigen() {
 
     liste.innerHTML = "";
@@ -30,13 +27,10 @@ function anzeigen() {
     for (let i = 0; i < einkaeufe.length; i++) {
 
         let tr = document.createElement("tr");
-
-        // Prüfen, ob Artikel erledigt ist
         if (einkaeufe[i].erledigt == true) {
             tr.classList.add("completed");
         }
 
-        // Checkbox erstellen
         let check = document.createElement("input");
         check.type = "checkbox";
         check.checked = einkaeufe[i].erledigt;
@@ -48,19 +42,15 @@ function anzeigen() {
         let checkZelle = document.createElement("td");
         checkZelle.appendChild(check);
 
-        // Artikel anzeigen
         let artikelZelle = document.createElement("td");
         artikelZelle.textContent = einkaeufe[i].artikel;
 
-        // Menge anzeigen
         let mengeZelle = document.createElement("td");
         mengeZelle.textContent = einkaeufe[i].menge;
 
-        // Datum anzeigen
         let datumZelle = document.createElement("td");
         datumZelle.textContent = einkaeufe[i].datum;
 
-        // Wichtigkeit anzeigen
         let wichtigkeitZelle = document.createElement("td");
         let badge = document.createElement("span");
 
@@ -70,7 +60,6 @@ function anzeigen() {
 
         wichtigkeitZelle.appendChild(badge);
 
-        // Bearbeiten Button
         let bearbeitenButton = document.createElement("button");
         bearbeitenButton.textContent = "Bearbeiten";
         bearbeitenButton.classList.add("edit-btn");
@@ -79,7 +68,6 @@ function anzeigen() {
             bearbeiten(i);
         };
 
-        // Löschen Button
         let loeschenButton = document.createElement("button");
         loeschenButton.textContent = "Löschen";
         loeschenButton.classList.add("delete-btn");
@@ -88,7 +76,6 @@ function anzeigen() {
             loeschen(i);
         };
 
-        // Buttons in eine Zelle setzen
         let aktionenZelle = document.createElement("td");
 
         aktionenZelle.appendChild(bearbeitenButton);
@@ -102,11 +89,9 @@ function anzeigen() {
         tr.appendChild(wichtigkeitZelle);
         tr.appendChild(aktionenZelle);
 
-        // Zeile in die Tabelle einfügen
         liste.appendChild(tr);
     }
 
-    // Anzahl der offenen Artikel zählen
     let offeneArtikel = 0;
 
     for (let i = 0; i < einkaeufe.length; i++) {
@@ -117,7 +102,6 @@ function anzeigen() {
 
     counter.textContent = offeneArtikel + " offen / " + einkaeufe.length + " gesamt";
 
-    // Nachricht anzeigen, wenn Liste leer ist
     if (einkaeufe.length == 0) {
         emptyMessage.style.display = "block";
     } else {
@@ -126,7 +110,6 @@ function anzeigen() {
 }
 
 
-// Formular absenden
 form.onsubmit = function(event) {
 
     event.preventDefault();
@@ -138,7 +121,6 @@ form.onsubmit = function(event) {
         wichtigkeit: wichtigkeit.value
     };
 
-    // Prüfen, ob ein Artikel bearbeitet wird
     if (editId.value != "") {
 
         for (let i = 0; i < einkaeufe.length; i++) {
@@ -154,7 +136,6 @@ form.onsubmit = function(event) {
 
     } else {
 
-        // Neuen Artikel hinzufügen
         let neuerEintrag = {
             id: Date.now().toString(),
             artikel: neuerArtikel.artikel,
@@ -175,7 +156,6 @@ form.onsubmit = function(event) {
 };
 
 
-// Artikel bearbeiten
 function bearbeiten(index) {
 
     artikel.value = einkaeufe[index].artikel;
@@ -190,7 +170,6 @@ function bearbeiten(index) {
 }
 
 
-// Artikel löschen
 function loeschen(index) {
 
     let sicher = confirm("Möchtest du diesen Artikel wirklich löschen?");
@@ -202,7 +181,6 @@ function loeschen(index) {
         speichern();
         anzeigen();
 
-        // Formular zurücksetzen, falls dieser Artikel bearbeitet wurde
         if (editId.value != "" && einkaeufe[index] == undefined) {
             form.reset();
             resetForm();
@@ -211,7 +189,6 @@ function loeschen(index) {
 }
 
 
-// Artikel als erledigt markieren
 function erledigen(index) {
 
     if (einkaeufe[index].erledigt == true) {
@@ -225,7 +202,6 @@ function erledigen(index) {
 }
 
 
-// Formular zurücksetzen
 function resetForm() {
 
     editId.value = "";
@@ -235,7 +211,6 @@ function resetForm() {
 }
 
 
-// Bearbeitung abbrechen
 cancelBtn.onclick = function() {
 
     form.reset();
@@ -243,5 +218,4 @@ cancelBtn.onclick = function() {
 };
 
 
-// Einkaufsliste beim Start anzeigen
 anzeigen();
