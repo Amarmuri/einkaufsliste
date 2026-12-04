@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einkaufsliste</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Einkaufsliste</h1>
+        <p class="subtitle">Behalte deine Einkäufe im Überblick.</p>
+
+        <form id="einkaufsForm">
+            <input type="hidden" id="editId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="artikel">Artikel</label>
+                    <input type="text" id="artikel" placeholder="z. B. Milch" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="menge">Menge</label>
+                    <input type="text" id="menge" placeholder="z. B. 2 Liter" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="datum">Benötigt bis</label>
+                    <input type="date" id="datum" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="wichtigkeit">Wichtigkeit</label>
+                    <select id="wichtigkeit" required>
+                        <option value="Niedrig">Niedrig</option>
+                        <option value="Mittel" selected>Mittel</option>
+                        <option value="Hoch">Hoch</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">+ Hinzufügen</button>
+                <button type="button" id="cancelBtn" class="cancel hidden">
+                    Abbrechen
+                </button>
+            </div>
+        </form>
+
+        <div class="list-header">
+            <h2>Meine Artikel</h2>
+            
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Erledigt</th>
+                        <th>Artikel</th>
+                        <th>Menge</th>
+                        <th>Benötigt bis</th>
+                        <th>Wichtigkeit</th>
+                        <th>Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody id="einkaufsListe"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">Deine Einkaufsliste ist noch leer.</p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
