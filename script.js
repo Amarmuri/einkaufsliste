@@ -81,7 +81,6 @@ function anzeigen() {
         aktionenZelle.appendChild(bearbeitenButton);
         aktionenZelle.appendChild(loeschenButton);
 
-        // Alle Zellen in die Tabellenzeile setzen
         tr.appendChild(checkZelle);
         tr.appendChild(artikelZelle);
         tr.appendChild(mengeZelle);
